@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080808">
+<title>НЕ ФЛЕКС — кино начинается здесь</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap');
+:root{--bg:#080808;--surface:#141414;--surface2:#1d1d1d;--text:#f5f5f5;--muted:#9a9a9a;--red:#e50914;--line:#2a2a2a;--max:1480px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}
+.topbar{height:68px;display:flex;align-items:center;gap:34px;padding:0 max(4.5vw,22px);position:sticky;top:0;z-index:20;background:linear-gradient(180deg,#080808 70%,#080808ed);border-bottom:1px solid #ffffff0a}
+.brand{font-family:Oswald,Impact,sans-serif;font-size:27px;font-weight:700;letter-spacing:-.7px;color:var(--red);white-space:nowrap}.brand span{color:#fff}
+.nav{display:flex;gap:25px;align-items:center}.nav a{color:#c7c7c7;text-decoration:none;font-size:12px;font-weight:700;transition:.2s}.nav a:hover,.nav a.active{color:#fff}
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:14px}.iconbtn{width:37px;height:37px;border:1px solid #383838;border-radius:50%;background:#151515;color:#fff;font-size:16px}.userchip{width:34px;height:34px;background:var(--red);border-radius:5px;display:grid;place-items:center;font-family:Oswald;font-weight:700;font-size:17px}
+main{max-width:var(--max);margin:auto}
+.hero{min-height:570px;position:relative;display:flex;align-items:end;padding:0 max(4.5vw,22px) 65px;background:#151515;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,#080808 0%,#080808e8 28%,#08080885 55%,#08080818 100%),linear-gradient(0deg,#080808 0%,transparent 55%),url('https://image.tmdb.org/t/p/original/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg');background-size:cover;background-position:center 38%;opacity:.9}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080808 0%,transparent 22%);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:610px}.kicker{display:flex;align-items:center;gap:9px;color:#ddd;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.kicker:before{content:"";width:3px;height:14px;background:var(--red)}
+.hero h1{font-size:clamp(43px,6.8vw,82px);line-height:.98;letter-spacing:-4px;margin:17px 0 12px;font-weight:800}.hero-meta{display:flex;gap:12px;align-items:center;color:#ddd;font-size:12px;font-weight:700}.match{color:#46d369}.hero p{max-width:480px;color:#d0d0d0;line-height:1.75;font-size:13px;margin:16px 0 22px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:4px;padding:12px 19px;font-weight:800;font-size:12px}.btn-white{background:#f5f5f5;color:#111}.btn-white:hover{background:#d9d9d9}.btn-dark{background:#ffffff24;color:#fff;border:1px solid #ffffff22}.btn-red{background:var(--red);color:#fff}
+.content{padding:0 max(4.5vw,22px) 65px}.section{margin-top:27px}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:12px}.section-head h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.5px}.section-head small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.toolbar{display:flex;gap:9px;margin:15px 0 17px;flex-wrap:wrap}.search-wrap{position:relative;flex:1;min-width:190px}.search-wrap span{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#888}.search{width:100%;height:42px;padding:0 14px 0 38px;border:1px solid #333;border-radius:4px;background:#151515;color:#fff;outline:none}.search:focus{border-color:#777}.select{height:42px;padding:0 12px;border:1px solid #333;border-radius:4px;background:#151515;color:#ddd;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px}.movie{min-width:0;cursor:pointer;transition:transform .2s}.poster{height:auto;aspect-ratio:2/3;position:relative;overflow:hidden;border-radius:5px;background:#222}.poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}.movie:hover .poster img{transform:scale(1.055)}.poster:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#0009);pointer-events:none}.poster .rating{position:absolute;z-index:2;top:8px;left:8px;padding:4px 6px;border-radius:3px;background:#090909dc;font-size:10px;font-weight:800}.poster .fav{position:absolute;z-index:3;right:7px;top:7px;width:29px;height:29px;border:0;border-radius:50%;background:#090909d9;color:#fff;font-size:17px}.poster .fav.selected{color:#ff3340}.movie-title{font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:8px 0 3px}.movie-meta{color:#999;font-size:10px}.empty{padding:22px;border:1px dashed #383838;color:#999;border-radius:5px;font-size:12px}
+.continue-list{display:flex;gap:12px;overflow-x:auto;padding:2px 1px 9px}.continue-card{width:250px;flex:0 0 250px;display:flex;gap:11px;align-items:center;background:#151515;padding:9px;border-radius:5px;cursor:pointer}.continue-card img{width:55px;height:75px;object-fit:cover;border-radius:3px}.continue-card b{font-size:11px}.continue-card small{display:block;color:#999;font-size:10px;margin-top:5px}.bar{height:3px;background:#444;margin-top:9px}.bar i{display:block;height:100%;background:var(--red);width:38%}
+.modal{position:fixed;inset:0;background:#000d;z-index:40;display:none;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}.modal-box{width:min(720px,100%);max-height:92vh;overflow:auto;background:#171717;border:1px solid #333;border-radius:8px;box-shadow:0 20px 80px #000}.modal-cover{height:230px;position:relative;background:#333}.modal-cover img{width:100%;height:100%;object-fit:cover;opacity:.65}.modal-cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#171717,transparent 85%)}.modal-heading{position:absolute;z-index:1;bottom:15px;left:22px;right:22px}.modal-heading h2{font-size:27px;margin:0}.modal-body{padding:20px 22px 24px}.modal-body p{color:#c6c6c6;line-height:1.7}.close{position:absolute;right:13px;top:13px;z-index:3;border:0;border-radius:50%;width:34px;height:34px;background:#111c;color:#fff;font-size:20px}.stars button{border:0;background:none;color:#777;font-size:25px;padding:2px}.stars button.on{color:#f5c518}.notice{font-size:10px;color:#888;margin-top:16px}
+.footer{border-top:1px solid #222;margin-top:45px;padding:20px 0;color:#666;font-size:10px;display:flex;justify-content:space-between;gap:10px}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:760px){.topbar{height:58px;gap:18px}.nav{gap:15px}.nav a{font-size:11px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{min-height:500px}.hero h1{letter-spacing:-2px}}
+@media(max-width:560px){.topbar{padding:0 17px}.brand{font-size:23px}.nav{display:none}.top-actions{gap:8px}.hero{min-height:510px;padding:0 20px 50px}.hero:before{background-position:58% center;background-image:linear-gradient(90deg,#080808e8 0%,#08080885 70%,#08080835 100%),linear-gradient(0deg,#080808 0%,transparent 65%),url('https://image.tmdb.org/t/p/original/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg')}.hero h1{font-size:49px}.hero p{font-size:12px}.content{padding:0 17px 45px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.movie-title{font-size:11px}.toolbar{gap:7px}.search-wrap{flex-basis:100%}.select{flex:1;min-width:0}.section-head h2{font-size:16px}.footer{display:block;line-height:1.8}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand">НЕ ФЛЕКС<span>.</span></div>
+ <nav><a class="active" href="#home">Главная</a><a href="#catalog">Фильмы</a><a href="#continue">Продолжить</a><a href="#saved">Мой список</a></nav>
+ <div class="top-actions"><button class="iconbtn" aria-label="Поиск" onclick="document.querySelector('#search').focus()">⌕</button><div class="userchip">НФ</div></div>
+</header>
+<main>
+<section class="hero" id="home"><div class="hero-content">
+ <div class="kicker">НЕ ФЛЕКС · ВЫБОР РЕДАКЦИИ</div>
+ <h1>Кино, которое<br>остаётся с тобой.</h1>
+ <div class="hero-meta"><span class="match">98% совпадение</span><span>2021</span><span>Фантастика</span><span>16+</span></div>
+ <p>Большие истории, сильные эмоции и фильмы, к которым хочется возвращаться. Соберите свою коллекцию в НЕ ФЛЕКС.</p>
+ <div class="actions"><button class="btn btn-white" onclick="document.querySelector('#catalog').scrollIntoView({behavior:'smooth'})">▶ Смотреть каталог</button><button class="btn btn-dark" onclick="document.querySelector('#saved').scrollIntoView({behavior:'smooth'})">＋ Мой список</button></div>
+</div></section>
+<div class="content">
+<section class="section" id="continue"><div class="section-head"><h2>Продолжить просмотр</h2><small>ВАША ИСТОРИЯ</small></div><div class="continue-list" id="continueList"><div class="empty">История просмотра пока пуста.</div></div></section>
+<section class="section" id="catalog"><div class="section-head"><h2>Популярное сейчас</h2><small id="count"></small></div>
+<div class="toolbar"><div class="search-wrap"><span>⌕</span><input id="search" class="search" placeholder="Название фильма или жанр"></div><select id="genre" class="select"><option value="">Все жанры</option><option>Драма</option><option>Фантастика</option><option>Триллер</option><option>Комедия</option><option>Романтика</option><option>Приключения</option></select><select id="sort" class="select"><option value="popular">Популярные</option><option value="year">Новые</option><option value="rating">По рейтингу</option><option value="az">А–Я</option></select></div>
+<div class="grid" id="catalogGrid"></div></section>
+<section class="section" id="saved"><div class="section-head"><h2>Мой список</h2><small>ИЗБРАННОЕ</small></div><div class="grid" id="savedGrid"></div></section>
+<footer class="footer"><span>НЕ ФЛЕКС · ЛИЧНЫЙ КИНОТЕАТР</span><span>ДЕМОВЕРСИЯ · 2026</span></footer>
+</div></main>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal-box"><div class="modal-cover"><img id="mImg" alt=""><button class="close" onclick="closeModal()">×</button><div class="modal-heading"><div class="kicker">НЕ ФЛЕКС</div><h2 id="mTitle"></h2></div></div><div class="modal-body"><div class="hero-meta" id="mMeta"></div><p id="mDesc"></p><div class="actions"><button class="btn btn-red" id="watchBtn">＋ В историю просмотра</button><button class="btn btn-dark" id="favBtn">♡ В мой список</button></div><h3 style="font-size:13px;margin:22px 0 5px">Ваша оценка</h3><div class="stars" id="stars"></div><div class="notice">Каталог демонстрационный. Видеоплеер и подключение источников будут добавлены отдельно.</div></div></div></div>
+<script>
+const movies=[
+{id:1,t:"Интерстеллар",g:"Фантастика",y:2014,r:8.7,age:"12+",d:"Команда исследователей отправляется за пределы нашей галактики, чтобы найти человечеству новый дом.",p:"gEU2QniE6E77NI6lCU6Mxbf5gPO"},
+{id:2,t:"Начало",g:"Фантастика",y:2010,r:8.8,age:"12+",d:"Вор, который крадёт секреты из снов, получает почти невозможное задание.",p:"oYuLEt3zVCKq57qu2F8dT7NIa6f"},
+{id:3,t:"Достать ножи",g:"Триллер",y:2019,r:7.9,age:"16+",d:"После загадочной смерти писателя каждый член большой семьи оказывается под подозрением.",p:"pThyQovXQrw2m0s9x82twj48Jq4"},
+{id:4,t:"Ла-Ла Ленд",g:"Романтика",y:2016,r:8.0,age:"12+",d:"Музыкант и актриса ищут своё место в Лос-Анджелесе и пытаются сохранить отношения.",p:"uDO8zWDhfWwoFdKS4fzkUJt0Rf0"},
+{id:5,t:"Дюна",g:"Приключения",y:2021,r:8.0,age:"12+",d:"Молодой наследник отправляется на пустынную планету, от которой зависит будущее его семьи.",p:"d5NXSklXo0qyIYkgV94XAgMIckC"},
+{id:6,t:"Отель «Гранд Будапешт»",g:"Комедия",y:2014,r:8.1,age:"16+",d:"Приключения легендарного консьержа и его молодого помощника.",p:"eWdyYQreja6JGCzqXX1SyjX6n7c"},
+{id:7,t:"Маленькие женщины",g:"Драма",y:2019,r:7.8,age:"12+",d:"Четыре сестры взрослеют, мечтают и ищут собственный путь.",p:"yn5ihODtZ7ofn8pDYfxCmxh8AXI"},
+{id:8,t:"Исчезнувшая",g:"Триллер",y:2014,r:8.1,age:"18+",d:"Исчезновение жены превращает внешне идеальный брак в запутанную историю.",p:"qymaJhucquUwjpb8oiqynMeXnID"},
+{id:9,t:"1+1",g:"Драма",y:2011,r:8.5,age:"16+",d:"Неожиданная дружба двух совершенно разных людей меняет их жизни.",p:"1QU7ZP6w4xH6Z6K2Z2k0X9k5"},
+{id:10,t:"Отпуск по обмену",g:"Романтика",y:2006,r:7.2,age:"12+",d:"Две женщины меняются домами на праздники и неожиданно находят новые чувства.",p:"zDduhCHasKQ9YOTvlak5wJ8p6n4"},
+{id:11,t:"Марсианин",g:"Приключения",y:2015,r:8.0,age:"12+",d:"Астронавт пытается выжить на Марсе, пока на Земле ищут способ его вернуть.",p:"5aGhaIH39O0d5jy5SlWfG6Y9yL"},
+{id:12,t:"Паразиты",g:"Триллер",y:2019,r:8.5,age:"16+",d:"Две семьи из разных миров оказываются связаны цепочкой неожиданных событий.",p:"7IiTTgloJzvGI1TAYymCfbfl3vT"}
+];
+const img=m=>`https://image.tmdb.org/t/p/w500/${m.p}.jpg`;
+const get=k=>{try{return JSON.parse(localStorage.getItem('neflex_'+k)||'[]')}catch{return[]}};
+const set=(k,v)=>localStorage.setItem('neflex_'+k,JSON.stringify(v));
+let fav=get('fav'),history=get('history'),ratings=JSON.parse(localStorage.getItem('neflex_ratings')||'{}'),active=null;
+const $=s=>document.querySelector(s);
+function card(m){let el=document.createElement('article');el.className='movie';el.innerHTML=`<div class="poster"><img loading="lazy" src="${img(m)}" alt="Постер: ${m.t}" onerror="this.style.display='none';this.parentNode.style.background='linear-gradient(145deg,#39232a,#111)'"><span class="rating">★ ${m.r}</span><button class="fav ${fav.includes(m.id)?'selected':''}" aria-label="Добавить в список">${fav.includes(m.id)?'♥':'＋'}</button></div><div class="movie-title">${m.t}</div><div class="movie-meta">${m.y} · ${m.g}</div>`;el.querySelector('.fav').onclick=e=>{e.stopPropagation();toggleFav(m.id)};el.onclick=()=>openModal(m.id);return el}
+function render(){let q=$('#search').value.toLowerCase(),g=$('#genre').value,s=$('#sort').value;let a=movies.filter(m=>(m.t.toLowerCase().includes(q)||m.g.toLowerCase().includes(q))&&(!g||m.g===g));if(s==='year')a.sort((x,y)=>y.y-x.y);if(s==='rating')a.sort((x,y)=>y.r-x.r);if(s==='az')a.sort((x,y)=>x.t.localeCompare(y.t,'ru'));$('#catalogGrid').replaceChildren(...a.map(card));$('#count').textContent=a.length+' фильмов';let f=movies.filter(m=>fav.includes(m.id));$('#savedGrid').replaceChildren(...f.map(card));if(!f.length)$('#savedGrid').innerHTML='<div class="empty">Добавляйте фильмы в список, нажимая «＋» на постере.</div>';let h=history.map(id=>movies.find(m=>m.id===id)).filter(Boolean);$('#continueList').innerHTML=h.length?h.map(m=>`<div class="continue-card" onclick="openModal(${m.id})"><img src="${img(m)}" alt=""><div><b>${m.t}</b><small>${m.y} · ${m.g}</small><div class="bar"><i></i></div></div></div>`).join(''):'<div class="empty">Здесь появятся фильмы из истории просмотра.</div>'}
+function toggleFav(id){fav=fav.includes(id)?fav.filter(x=>x!==id):[...fav,id];set('fav',fav);render();if(active)updateModal()}
+function openModal(id){active=movies.find(m=>m.id===id);$('#mImg').src=img(active);$('#mTitle').textContent=active.t;$('#mMeta').textContent=`${active.y} · ${active.g} · ${active.age} · ★ ${active.r}`;$('#mDesc').textContent=active.d;updateModal();$('#modal').classList.add('open')}
+function updateModal(){$('#favBtn').textContent=fav.includes(active.id)?'♥ В избранном':'♡ В мой список';$('#stars').replaceChildren(...[1,2,3,4,5].map(n=>{let b=document.createElement('button');b.textContent=n<=(ratings[active.id]||0)?'★':'☆';b.className=n<=(ratings[active.id]||0)?'on':'';b.onclick=()=>{ratings[active.id]=n;localStorage.setItem('neflex_ratings',JSON.stringify(ratings));updateModal()};return b}))}
+function closeModal(){$('#modal').classList.remove('open')}
+$('#favBtn').onclick=()=>toggleFav(active.id);
+$('#watchBtn').onclick=()=>{history=history.filter(x=>x!==active.id);history.unshift(active.id);set('history',history);render();closeModal()};
+['search','genre','sort'].forEach(id=>$('#'+id).addEventListener('input',render));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+render();
+</script>
+</body></html>
